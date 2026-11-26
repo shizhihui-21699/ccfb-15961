@@ -1,0 +1,9 @@
+.git
+.gitignore
+bin
+dist
+*.md
+.env
+.env.*
+!.env.example
+deploy

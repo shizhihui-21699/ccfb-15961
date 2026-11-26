@@ -1,0 +1,26 @@
+[Unit]
+Description=radius-guard gradual RADIUS security proxy
+Documentation=https://github.com/your-org/radius-guard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/radius-guard/radius-guard.env
+ExecStart=/usr/local/bin/radius-guard -config /etc/radius-guard/config.json
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+LimitNOFILE=1048576
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/radius-guard
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

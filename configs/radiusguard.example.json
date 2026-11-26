@@ -1,0 +1,53 @@
+{
+  "listen_udp": ":1812",
+  "listen_tls": ":2083",
+  "upstream_transport": "udp",
+  "upstream_udp": "127.0.0.1:18120",
+  "upstream_secret_env": "RADIUS_UPSTREAM_SECRET",
+  "admin_addr": "127.0.0.1:19120",
+  "log_level": "info",
+  "pending_ttl": "60s",
+  "replay_ttl": "30s",
+  "cleanup_interval": "15s",
+  "tls": {
+    "cert_file": "/etc/radius-guard/tls/radiusguard.crt",
+    "key_file": "/etc/radius-guard/tls/radiusguard.key",
+    "client_ca_file": "/etc/radius-guard/tls/clients-ca.crt",
+    "upstream_ca_file": "/etc/radius-guard/tls/radsec-ca.crt",
+    "server_name": "radius.example.cn"
+  },
+  "clients": [
+    {
+      "name": "legacy-switches-audit",
+      "cidr": "10.20.0.0/24",
+      "secret_env": "RADIUS_LEGACY_SWITCH_SECRET",
+      "stage": "audit",
+      "proxy_state": "inspect",
+      "emit_response_ma": true,
+      "require_upstream_ma": true,
+      "limit_proxy_state": true
+    },
+    {
+      "name": "branch-switches-softened",
+      "cidr": "10.30.0.0/24",
+      "secret_env": "RADIUS_BRANCH_SWITCH_SECRET",
+      "stage": "audit",
+      "proxy_state": "strip",
+      "emit_response_ma": true
+    },
+    {
+      "name": "modern-wlc-require-ma",
+      "cidr": "10.40.10.0/24",
+      "secret_env": "RADIUS_MODERN_WLC_SECRET",
+      "stage": "require-ma",
+      "proxy_state": "reject"
+    },
+    {
+      "name": "radsec-ready-devices",
+      "cidr": "10.50.0.0/16",
+      "secret_env": "RADIUS_RADSEC_CLIENT_SECRET",
+      "stage": "tls",
+      "proxy_state": "reject"
+    }
+  ]
+}
