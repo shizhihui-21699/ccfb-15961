@@ -1,0 +1,33 @@
+{
+  "listen_auth": "0.0.0.0:1812",
+  "listen_acct": "0.0.0.0:1813",
+
+  "upstream": {
+    "transport": "radsec",
+    "auth_address": "radius.internal.example:2083",
+    "acct_address": "radius.internal.example:2083",
+    "shared_secret": "CHANGE_ME_radsec_legacy_secret",
+    "radsec_tls": {
+      "ca_cert_file": "certs/ca.pem",
+      "cert_file": "certs/radguard-client.pem",
+      "key_file": "certs/radguard-client.key",
+      "server_name": "radius.internal.example",
+      "insecure_skip_verify": false
+    }
+  },
+
+  "default_policy": "monitor",
+  "nases": [
+    { "prefix": "10.0.0.0/16", "shared_secret": "CHANGE_ME_nas_secret", "policy": "monitor" }
+  ],
+
+  "upstream_require_ma": true,
+  "strip_proxy_state": true,
+  "drop_on_critical_heuristic": true,
+
+  "upstream_timeout": "3s",
+  "upstream_retries": 2,
+  "session_idle_ttl": "60s",
+  "sweep_interval": "10s",
+  "metrics_listen": "127.0.0.1:9090"
+}

@@ -1,0 +1,43 @@
+{
+  "listen_auth": "0.0.0.0:1812",
+  "listen_acct": "0.0.0.0:1813",
+
+  "upstream": {
+    "transport": "udp",
+    "auth_address": "10.20.0.10:1812",
+    "acct_address": "10.20.0.10:1813",
+    "shared_secret": "CHANGE_ME_upstream_secret"
+  },
+
+  "default_policy": "monitor",
+  "default_nas_secret": "",
+
+  "nases": [
+    {
+      "prefix": "10.0.0.0/24",
+      "shared_secret": "CHANGE_ME_legacy_floor_switches",
+      "policy": "monitor"
+    },
+    {
+      "prefix": "10.0.1.5",
+      "shared_secret": "CHANGE_ME_new_wlc",
+      "policy": "strict"
+    }
+  ],
+
+  "nas_policies": [
+    { "prefix": "10.0.0.12", "policy": "relaxed" }
+  ],
+
+  "upstream_require_ma": true,
+  "inject_ma_downstream": false,
+  "strip_proxy_state": true,
+  "drop_on_critical_heuristic": true,
+
+  "upstream_timeout": "2s",
+  "upstream_retries": 3,
+  "session_idle_ttl": "60s",
+  "sweep_interval": "10s",
+
+  "metrics_listen": "127.0.0.1:9090"
+}
